@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Improved Carousel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+    <style>
+        :root {
+            box-sizing: border-box;
+            }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: #e9fffe;
+            border: #d8faff;
+        }
+
+        .app-grid {
+            padding: 48px 12px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .card-carousel {
+            background-color: black;
+            border-radius: 16px;
+            padding: 16px;
+            border: 5px solid rgb(233, 233, 255);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+             box-shadow: 0 0 15px #3498db; 
+        }
+         .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 30px;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .card:hover {
+      background-color: #e0f7fa;
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+    .card a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      display: block;
+      font-size: 1rem;
+    }
+
+    .card a:hover {
+      color: #007b8f;
+    }
+
+        .carousel-item img {
+            border-radius: 12px;
+            max-height: 260px;
+            object-fit: cover;
+        }
+
+        .app-title {
+            font-size: 1.05rem;
+            margin-top: 12px;
+            color: white;
+        }
+
+        .app-actions a.btn {
+            min-width: 120px;
+        }
+
+        .badge-emoji {
+            margin-left: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-item img {
+                max-height: 180px;
+            }
+        }
+        .jumbotron {
+            background-color: #fff8f8;
+            border-radius: 20px;
+            margin: 0 20px 20px 20px;
+            padding: 20px;
+            border: 5px solid lightskyblue;
+            box-shadow: 0 0 15px #3498db;
+
+        }
+        h1 {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background-color: rgb(242, 242, 255);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        p.lead {
+            font-size: 1.25rem;
+            color: #555555;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin-bottom: 0;
+            background-color: rgb(242, 242, 255);
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 8px;
+
+        }
+        .Display-4,
+        .lead {
+            margin-bottom: 15px;
+            max-width: 6000px;
+            box-shadow: 0 0 15px #3498db; 
+            color: #444;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .Display-4:hover,
+        .lead:hover {
+            transform: translateY(-5px);
+        }
+
+
+    </style>
+</head>
+
+<body>
+        <div class="jumbotron">
+                 <div class="container">
+                <h1 class="Display-4" style="color: blue;">The National App</h1>
+                <p class="lead">Discover Serious Applications for Productivity and Communication</p>
+                 </div>
+    <div class="container">
+   <main class="app-grid">
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="card-carousel text-center">
+                    <div id="carouselApp1" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselApp1" data-bs-slide-to="0" class="active"
+                                aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselApp1" data-bs-slide-to="1"
+                                aria-label="Slide 2"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZC6lwCQnJsqErnmqqxqqDqFshjHsiR236Yg&s"
+                                    class="d-block w-100" alt="app1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLRqnOehWEdW2EqWfa4uJwoqWu66a1L3Bl0A&s"
+                                    class="d-block w-100" alt="app1-2">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselApp1"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselApp1"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <div class="app-title">Useful Apps</div>
+                    <div class="app-actions mt-3">
+                        <a class="btn btn-warning ms-2" href="https://obsidian.md/" target="_blank"
+                            rel="noopener">Obsidian <span class="badge bg-secondary badge-emoji">📚</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card-carousel text-center">
+                    <div id="carouselApp2" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselApp2" data-bs-slide-to="0" class="active"
+                                aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselApp2" data-bs-slide-to="1"
+                                aria-label="Slide 2"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://play-lh.googleusercontent.com/tCojEbNBb3EP9mS6BCoyhmLcJIP9yNWy_k5xyDbEheAjlTAHdN4w4G0X2BZnzxo_rg"
+                                    class="d-block w-100" alt="app2">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2ibmNNHbMerobjfK5M-VbsLX2GdEjx-Nm5Q&s"
+                                    class="d-block w-100" alt="app2-2">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselApp2"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselApp2"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <div class="app-title">Productivity</div>
+                    <div class="app-actions mt-3">
+                        <a class="btn btn-dark" href="https://www.rescuetime.com/" target="_blank"
+                            rel="noopener">RescueTime <span class="badge bg-secondary badge-emoji">⌛</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card-carousel text-center">
+                    <div id="carouselApp3" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselApp3" data-bs-slide-to="0" class="active"
+                                aria-current="true" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#carouselApp3" data-bs-slide-to="1"
+                                aria-label="Slide 2"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://play-lh.googleusercontent.com/jKU64njy8urP89V1O63eJxMtvWjDGETPlHVIhDv9WZAYzsSxRWyWZkUlBJZj_HbkHA=w240-h480-rw"
+                                    class="d-block w-100" alt="app3">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-XzN2nuiapImyqGLkSHrYKi_OsiqrNUC6vA&s"
+                                    class="d-block w-100" alt="app3-2">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselApp3"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselApp3"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <div class="app-title">Communication</div>
+                    <div class="app-actions mt-3">
+                        <a class="btn btn-danger"
+                            href="https://www.microsoft.com/en-in/microsoft-teams/group-chat-software" target="_blank"
+                            rel="noopener">Microsoft Teams <span class="badge bg-secondary badge-emoji">📞</span></a>
+                            </div>
+                            </div>
+                            </div>
+                <div class="col-12 col-md-4">
+                    <div class="card-carousel text-center">
+                        <div id="carouselApp4" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselApp4" data-bs-slide-to="0" class="active"
+                                    aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#carouselApp4" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                <img src="https://play-lh.googleusercontent.com/jKU64njy8urP89V1O63eJxMtvWjDGETPlHVIhDv9WZAYzsSxRWyWZkUlBJZj_HbkHA=w240-h480-rw"
+                                        class="d-block w-100" alt="app4">
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-XzN2nuiapImyqGLkSHrYKi_OsiqrNUC6vA&s"
+                                        class="d-block w-100" alt="app4-2">
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselApp4" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselApp4" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                            </div>
+                            <div class="app-title">Communication</div>
+                            <div class="app-actions mt-3">
+                                <a class="btn btn-danger" href="https://www.microsoft.com/en-in/microsoft-teams/group-chat-software" target="_blank"
+                                    rel="noopener">HabitGenious <span class="badge bg-secondary badge-emoji">📞</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                 </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
